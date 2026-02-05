@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Q3 Seatwork 2</title>
+
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+
+        body {
+            background-color: #000000;
+            color: rgb(250, 250, 250);
+            font-family:'Times New Roman', Times, serif
+        }
+
+        nav {
+            background-color: #330101;;
+            padding: 15px;
+            text-align: center;
+        }
+
+    
+
+        h1, h2 {
+            text-align: center;
+            color: #ffffff;
+            margin-top: 20px;
+        }
+
+        
+        button {
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        #brands, #stores {
+            display: none;
+            margin-top: 15px;
+        }
+
+        .output {
+            background-color: #ffffff;
+            color: #000000;
+            padding: 10px;
+            border-radius: 5px;
+            margin-top: 15px;
+        }
+
+        a {
+            color: rgb(255, 255, 255);} 
+
+
+    </style>
+</head>
+
+<body>
+<nav>
+    <h1>Camera Product Locator</h1>
+      <a href="#">Home</a>
+    <a href="#">Photos</a>
+    <a href="#">Locator</a>
+    <a href="#">About</a>
+</nav>
+
+<div class="container">
+    <h2>Find Your Camera</h2>
+
+    <p class="text-center">
+        This website aims to help users find cameras that are within their budget with the camera scopes of Nikon, Fujifilm, Canon and etc. Enter your budget, and get 20% off. 
+    </p>
+
+    <div id="photos" class="carousel slide mt-4" data-bs-ride="carousel">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="DAFUJI.jpg" class="d-block w-100">
+            </div>
+
+            <div class="carousel-item">
+                <img src="FUJIFILMGLAZER.jpg" class="d-block w-100">
+            </div>
+
+            <div class="carousel-item">
+                <img src="welovefuji.jpg" class="d-block w-100">
+            </div>
+
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#gallery" data-bs-slide="prev">
+            <span class="carousel-control-prev-icon"></span>
+        </button>
+
+        <button class="carousel-control-next" type="button" data-bs-target="#gallery" data-bs-slide="next">
+            <span class="carousel-control-next-icon"></span>
+        </button>
+
+    </div>
+
+
+    <br> 
+    <br>
+    <div id="locator" class="box">
+
+        <h3>Enter Your Budget</h3>
+
+        <input type="number" id="budget" class="form-control" placeholder="Enter Php">
+
+        <button onclick="Brands()" class="btn btn-secondary">
+            Brands & Discount
+        </button>
+
+        <button onclick="Stores()" class="btn btn-secondary">
+            Store Locators
+        </button>
+
+        <div id="brands">
+
+            <h4>Camera Brands</h4>
+
+            <ul>
+                <li>   <a href="https://ph.canon/en/consumer" target="_blank">
+                Canon
+            </a> </li>
+
+
+                <li> <a href="https://www.nikonimgsupport.com" target="_blank">
+                Nikon
+            </a> </li>
+
+
+                <li> <a href="https://www.sony.com.ph/compact-cameras" target="_blank">
+                Sony 
+            </a> </li>
+
+                <li> <a href="https://www.fujifilm.com/ph/en/consumer" target="_blank"> Fujifilm 
+                </a> </li>
+            </ul>
+
+             <div id="result" class="output"></div>
+        </div>
+
+
+
+        <div id="stores">
+
+            <h4>Stores</h4>
+
+            <ul>
+                <li>Henry's Cameras - ATC, AYALA BAY, GLORIETTA 2, TRINOMA, </li>
+                <li>CameraHaus - SM MEGAMALL, SM NORTH EDSA, AYALA BAY, ROBINSONS MANILA</li>
+
+            </ul>
+
+        </div>
+
+    
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+
+    function Brands() {
+
+        let budget = document.getElementById("budget").value;
+
+        let discount = budget * 0.20;  
+        let finalPrice = budget - discount;
+
+        document.getElementById("brands").style.display = "block";
+        document.getElementById("stores").style.display = "none";
+
+        document.getElementById("result").innerHTML =
+            "Original Price: ₱" + budget + "<br>" +
+            "Discount (20%): ₱" + discount + "<br>" +
+            "Final Price: ₱" + finalPrice;
+
+    }
+
+
+  
+    function Stores() {
+
+        document.getElementById("stores").style.display = "block";
+        document.getElementById("brands").style.display = "none";
+
+        document.getElementById("result").innerHTML = "";
+
+    }
+
+
+</script>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>
